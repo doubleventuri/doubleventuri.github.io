@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How we build at Long Haul Software · Christopher Schallberger</title>
+  <meta name="description" content="An AI-assisted development workflow: three people, two of whom don't use git, building and shipping web apps with Claude Code.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="site-name" href="index.html">Christopher Schallberger</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/doubleventuri">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>How we build at Long Haul Software</h1>
+  <p class="meta">September 2026 to now · Claude Code, GitHub Actions, Docker, Cloudflare Tunnel</p>
+
+  <p class="lead">Three of us build web apps together, and I'm the only one who uses git. The other two build from a phone or a PC just by talking to Claude. This page is about the setup that makes that safe.</p>
+
+  <h2>The problem</h2>
+
+  <p>AI coding tools make it possible for people who aren't developers to build real features. The hard part isn't writing code anymore. It's everything around it: keeping each person's work separate, not losing anything, making sure changes get reviewed and tested, and getting them deployed without breaking what's live. I wanted my partners to get all of that without having to learn git first.</p>
+
+  <h2>What I set up</h2>
+
+  <p><strong>Nine plain-English commands.</strong> Each is a Claude Code skill that does the git work behind the scenes:</p>
+
+  <ul class="tight">
+    <li><code>/start</code> begins a task in its own copy of the code, so nothing else is affected</li>
+    <li><code>/save</code> saves and backs up the work (Claude also saves on its own after each passing test cycle)</li>
+    <li><code>/sync</code> brings in everyone else's changes</li>
+    <li><code>/ship</code> runs every check and sends the work to me for review</li>
+    <li><code>/where</code>, <code>/undo</code>, <code>/test</code>, <code>/tutorial</code> and <code>/done</code> cover the rest</li>
+  </ul>
+
+  <p><strong>Guardrails the AI can't talk its way around.</strong> Claude Code hooks enforce the rules no matter what's typed:</p>
+  <ul class="tight">
+    <li>On a PC, files can only be edited inside a separate task copy (a git worktree), so two people or two sessions never edit the same files.</li>
+    <li>Commands that could lose work or skip review are refused: force pushes, pushing straight to main, rewriting history, throwing away changes, merging pull requests.</li>
+    <li>If a session is about to end with work that isn't backed up, Claude is asked to save it first.</li>
+    <li>A check on GitHub raises an alarm if anything reaches main without going through a reviewed pull request.</li>
+  </ul>
+
+  <p><strong>One way of working for every change.</strong> Each change goes through the same steps: brainstorm the idea, write a plan, write tests first, verify the result, then request a code review. It's the same whether the person asking is me or someone who has never seen the code.</p>
+
+  <p><strong>Rules every session follows.</strong> The repository's instructions give Claude a short list of rules it never breaks: no secrets in the code, never log personal content, treat email, uploads and model output as untrusted, encrypt free-text personal data, use only fake data in tests, and stop and ask when a feature conflicts with privacy.</p>
+
+  <p><strong>Review, test and deploy.</strong> <code>/ship</code> opens a pull request that I review. GitHub Actions builds and tests the apps the change touched. Once it's merged and passing, a runner on my own PC deploys the app in Docker: it snapshots the database first and puts the old version back if the new one doesn't come up healthy. The apps are reachable only through a Cloudflare tunnel, with no ports open to the internet.</p>
+
+  <p><strong>Shared building blocks.</strong> Common pieces live in shared libraries that every app uses, including one that owns all calls to Claude (pricing, budgets and error handling) and one that applies the same web security baseline everywhere.</p>
+
+  <h2>Where it's at</h2>
+
+  <ul class="tight">
+    <li>Four apps in one repository: <a href="family-hub.html">Family Hub</a>, <a href="dfs-football.html">DFS Football</a>, and two smaller ones (a vehicle maintenance tracker and FlumeFlow).</li>
+    <li>54 pull requests merged so far.</li>
+    <li>A new teammate can get set up on a phone in about ten minutes.</li>
+  </ul>
+
+  <h2>What I've learned</h2>
+
+  <p>[fill in, in your own words. Some starting points: the guardrails matter more than the model; plain-language instructions work better than clever ones; writing the rules down once means every session follows them; what surprised you about building with non-developers.]</p>
+
+  <p class="back"><a href="index.html">&larr; Back to all projects</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:doubleventuri@gmail.com">doubleventuri@gmail.com</a> ·
+    <a href="https://github.com/doubleventuri">github.com/doubleventuri</a>
+  </div>
+</footer>
+
+</body>
+</html>

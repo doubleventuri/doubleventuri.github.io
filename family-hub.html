@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Hub · Christopher Schallberger</title>
+  <meta name="description" content="Family Hub: a family calendar that reads school and sports emails and flyers with Claude, built privacy-first.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="site-name" href="index.html">Christopher Schallberger</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/doubleventuri">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Family Hub</h1>
+  <p class="meta">Long Haul Software · September 2026 to now · C#, .NET, Blazor, PostgreSQL, Claude API · live with a small group of tester families</p>
+
+  <p class="lead">School emails, sports schedules, a flyer at the bottom of a backpack. Family Hub is a family calendar that reads all of that for you and answers questions about your week.</p>
+
+  <h2>The problem</h2>
+
+  <p>A family's schedule arrives from everywhere: school emails, sports teams, party invites, paper flyers. The dates are in there, but someone has to dig them out and type them into a calendar, and things get missed. I wanted to forward an email or snap a photo and be done, then be able to ask "what's going on Thursday after school?" and get a straight answer. It started as a tool for my own family.</p>
+
+  <h2>What it does</h2>
+
+  <ul class="tight">
+    <li><strong>Forward an email or upload a flyer photo.</strong> Events, deadlines and to-dos are pulled out and put on the family calendar.</li>
+    <li><strong>Anything it's unsure about waits for a parent.</strong> Low-confidence items go to a review queue instead of straight onto the calendar.</li>
+    <li><strong>Subscribe to school and team calendar feeds.</strong> These sync on a schedule and cost nothing in AI calls.</li>
+    <li><strong>Ask in plain language.</strong> The Ask box answers only from your own family's data.</li>
+    <li><strong>Food tab.</strong> Keeps track of what's in the pantry, fridge and freezer from photos, receipts or just saying it out loud, and suggests meals.</li>
+    <li><strong>Two parents, one family.</strong> Invite a co-parent; each tester family gets its own separate space from a join link.</li>
+  </ul>
+
+  <h2>How it works</h2>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Flow: emails and flyer photos go to an encrypted inbox, then Claude extracts events; confident items go to the calendar, others to a review queue. Calendar feeds go straight to the calendar. The Ask box uses Claude with two tools over the family's own data.">
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+      </defs>
+      <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#222">
+        <g fill="none" stroke="#555" stroke-width="1.3">
+          <rect x="10" y="20" width="130" height="44"/>
+          <rect x="180" y="20" width="140" height="44"/>
+          <rect x="360" y="20" width="140" height="44"/>
+          <rect x="520" y="100" width="110" height="44"/>
+          <rect x="360" y="100" width="140" height="44"/>
+          <rect x="10" y="100" width="130" height="44"/>
+          <rect x="10" y="220" width="130" height="44"/>
+          <rect x="180" y="220" width="200" height="44"/>
+          <rect x="420" y="220" width="110" height="44"/>
+          <path d="M140,42 H178" marker-end="url(#a)"/>
+          <path d="M320,42 H358" marker-end="url(#a)"/>
+          <path d="M500,42 H575 V98" marker-end="url(#a)"/>
+          <path d="M430,64 V98" marker-end="url(#a)"/>
+          <path d="M140,132 H330 V172 H560 V146" marker-end="url(#a)"/>
+          <path d="M500,122 H518" marker-end="url(#a)"/>
+          <path d="M140,242 H178" marker-end="url(#a)"/>
+          <path d="M380,242 H418" marker-end="url(#a)"/>
+          <path d="M280,220 V200 H605 V146" stroke-dasharray="4 3" marker-end="url(#a)"/>
+        </g>
+        <text x="75" y="38" text-anchor="middle">Email or</text>
+        <text x="75" y="55" text-anchor="middle">flyer photo</text>
+        <text x="250" y="38" text-anchor="middle">Encrypted inbox</text>
+        <text x="250" y="55" text-anchor="middle" font-size="11" fill="#666">deleted after 7 days</text>
+        <text x="430" y="38" text-anchor="middle">Claude extracts</text>
+        <text x="430" y="55" text-anchor="middle" font-size="11" fill="#666">fast model, one tool</text>
+        <text x="540" y="32" font-size="11" fill="#666">confident</text>
+        <text x="436" y="85" font-size="11" fill="#666">unsure</text>
+        <text x="575" y="127" text-anchor="middle">Calendar</text>
+        <text x="430" y="118" text-anchor="middle">Review queue</text>
+        <text x="430" y="135" text-anchor="middle" font-size="11" fill="#666">a parent approves</text>
+        <text x="75" y="118" text-anchor="middle">School / team</text>
+        <text x="75" y="135" text-anchor="middle">calendar feeds</text>
+        <text x="150" y="166" font-size="11" fill="#666">synced every few hours, no AI</text>
+        <text x="75" y="247" text-anchor="middle">Ask box</text>
+        <text x="280" y="238" text-anchor="middle">Claude answers</text>
+        <text x="280" y="255" text-anchor="middle" font-size="11" fill="#666">stronger model, 2 read-only tools</text>
+        <text x="475" y="247" text-anchor="middle">Answer</text>
+        <text x="300" y="214" font-size="11" fill="#666">reads this family's events only</text>
+      </g>
+    </svg>
+    <figcaption>How an email becomes a calendar event, and how a question gets answered.</figcaption>
+  </figure>
+
+  <h2>Decisions I'd make again</h2>
+
+  <p><strong>Treat AI output as untrusted input.</strong> An email or flyer can contain anything, including text written to trick a model. Each extraction call can use exactly one tool with a strict schema, the result is validated against that schema, and output that doesn't fit becomes a failed item rather than a crash. Everything shown on screen is HTML-encoded.</p>
+
+  <p><strong>Privacy is built in, not added later.</strong> Free-text family data is encrypted at rest. Every family's rows carry a family ID that the database filters on automatically, so one family can't see another's data by accident. Logs record IDs, counts and error codes, never names, titles or message text. And as the person running it, I can't read a family's content: there is deliberately no admin page or command that decrypts it.</p>
+
+  <p><strong>Keep the AI bill predictable.</strong> A fast, cheap model does extraction and a stronger one answers questions, each chosen in configuration. Every call is recorded and checked against a monthly budget for that family before it runs, and calendar feeds skip AI entirely.</p>
+
+  <p><strong>Test the things that matter most.</strong> The app has 687 automated tests. Some of them run against the real app to prove the security basics hold: pages require sign-in, security headers are set, and sign-in attempts are rate limited.</p>
+
+  <p><strong>Deploys that can't strand me.</strong> Merged, tested changes deploy automatically. The database is snapshotted before each migration, and if a new version doesn't come up healthy, the previous one is put back.</p>
+
+  <h2>My part</h2>
+
+  <p>I wrote the spec and designed the system, and I wrote most of the code, working with Claude Code. It's about 28,000 lines of C#. The way our team builds with AI is its own story: see <a href="ai-workflow.html">how we build at Long Haul Software</a>.</p>
+
+  <p class="note">The code is private because the app holds real families' data. I'm happy to walk through it in an interview.</p>
+
+  <p class="back"><a href="index.html">&larr; Back to all projects</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:doubleventuri@gmail.com">doubleventuri@gmail.com</a> ·
+    <a href="https://github.com/doubleventuri">github.com/doubleventuri</a>
+  </div>
+</footer>
+
+</body>
+</html>

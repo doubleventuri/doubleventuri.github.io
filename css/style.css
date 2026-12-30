@@ -103,12 +103,41 @@ a { color: var(--link); }
   color: #999;
 }
 .projects p { margin: 0 0 .3rem; }
+.projects.text-only li { grid-template-columns: 1fr; }
 .status { font-size: .85rem; color: var(--muted); }
 
 /* about page */
 dl.facts { margin: 0; }
 dl.facts dt { font-weight: 600; margin-top: .8rem; }
 dl.facts dd { margin: 0; }
+
+/* case study pages */
+.meta {
+  font-size: .9rem;
+  color: var(--muted);
+  margin: -.2rem 0 1.4rem;
+}
+.diagram {
+  margin: 1.2rem 0 1.6rem;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  background: #fff;
+}
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram figcaption { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
+.note {
+  border-left: 3px solid var(--rule);
+  padding: .2rem 0 .2rem .9rem;
+  color: #444;
+}
+code {
+  font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+  font-size: .9em;
+  background: #f1f1ee;
+  padding: .05rem .3rem;
+}
+ul.tight li { margin-bottom: .35rem; }
+.back { font-size: .9rem; }
 
 /* footer */
 footer {

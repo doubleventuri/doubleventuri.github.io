@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DFS Football · Christopher Schallberger</title>
+  <meta name="description" content="DFS Football: a weekly data pipeline, player projections, lineup optimizer and AI research tools for daily fantasy football.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="site-name" href="index.html">Christopher Schallberger</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/doubleventuri">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>DFS Football: projections, lineups and AI research tools</h1>
+  <p class="meta">Long Haul Software · August 2026 to now · TypeScript, Node, SQLite (Prisma), Model Context Protocol · built for the 2026 NFL season</p>
+
+  <p class="lead">Daily fantasy football is a forecasting problem with a salary cap and a hard deadline every Sunday. This is the toolkit I built to work through each week's slate with data instead of gut feel.</p>
+
+  <h2>The weekly loop</h2>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 640 150" role="img" aria-label="Weekly loop: load stats and the contest's player list, clean and match players, project points, score matchups, build lineups, then after the games load real results to check the projections.">
+      <defs>
+        <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+      </defs>
+      <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#222">
+        <g fill="none" stroke="#555" stroke-width="1.3">
+          <rect x="5" y="20" width="105" height="48"/>
+          <rect x="135" y="20" width="105" height="48"/>
+          <rect x="265" y="20" width="105" height="48"/>
+          <rect x="395" y="20" width="105" height="48"/>
+          <rect x="525" y="20" width="110" height="48"/>
+          <path d="M110,44 H133" marker-end="url(#b)"/>
+          <path d="M240,44 H263" marker-end="url(#b)"/>
+          <path d="M370,44 H393" marker-end="url(#b)"/>
+          <path d="M500,44 H523" marker-end="url(#b)"/>
+          <path d="M580,68 V118 H318 V70" stroke-dasharray="4 3" marker-end="url(#b)"/>
+        </g>
+        <text x="57" y="40" text-anchor="middle">Load stats +</text>
+        <text x="57" y="57" text-anchor="middle">player list</text>
+        <text x="187" y="40" text-anchor="middle">Clean and</text>
+        <text x="187" y="57" text-anchor="middle">match players</text>
+        <text x="317" y="40" text-anchor="middle">Project</text>
+        <text x="317" y="57" text-anchor="middle">points</text>
+        <text x="447" y="40" text-anchor="middle">Score</text>
+        <text x="447" y="57" text-anchor="middle">matchups</text>
+        <text x="580" y="40" text-anchor="middle">Build</text>
+        <text x="580" y="57" text-anchor="middle">lineups</text>
+        <text x="450" y="136" text-anchor="middle" font-size="11" fill="#666">after the games: load real results and check the projections</text>
+      </g>
+    </svg>
+  </figure>
+
+  <h2>How the projections work</h2>
+
+  <p><strong>Early-season numbers are noisy, so they're blended with last season.</strong> A player's share of his team's offense (targets, carries or dropbacks) is shrunk toward last season's rate:</p>
+  <p><code>blended = (games &times; this season + k &times; last season) / (games + k)</code></p>
+  <p>With <code>k = 4</code>, three games of data carry 3/7 of the weight and last season carries 4/7, so a couple of preseason games can't swing a projection. The value of <code>k</code> is a judgment call for now, and the plan is to tune it against real results as the season goes on.</p>
+
+  <p><strong>Points come from resampling real games.</strong> The model replays a player's games from last season, scaled by how much of the offense he's projected to see. Only the stats produced by those touches get scaled (yards, catches, touchdowns, turnovers), and the rest pass through unchanged.</p>
+
+  <p><strong>Matchups and popularity are scored separately.</strong> Each position has its own 0-100 matchup score. Since paid ownership data wasn't in the budget, a heuristic estimates which players will be popular from salary and game context.</p>
+
+  <p><strong>Missing data stays missing.</strong> If a stat wasn't measured, it's stored as unknown, never as zero. Some scores are computed as 100 minus a grade, so treating a missing grade as zero would turn "we don't know" into "best possible matchup." That rule is written into the project and enforced in tests.</p>
+
+  <p><strong>Checking the work.</strong> After each week, real results come in from nflverse's public data and are scored with FanDuel's rules, transcribed from the contest rules screen rather than from memory. That is what lets the projections be measured instead of trusted.</p>
+
+  <h2>Lineups</h2>
+
+  <p>The optimizer builds lineups that fit the salary cap and roster rules, for both the full-slate and single-game formats, ranked by projected points. A finished set of lineups can be published as a pool, and which one gets shared is decided in a way anyone can check: the pool's SHA-256 hash is published before a future round of the public <a href="https://drand.love">drand</a> randomness beacon, and the pick is computed from that round's output.</p>
+
+  <h2>AI research tools</h2>
+
+  <p>The research tools are exposed to Claude through a Model Context Protocol (MCP) server: loading a week, querying players and metrics, checking the slate, and building lineups. That lets Claude work through a slate as an agent, calling the same functions I'd call by hand. Each tool's logic lives in plain functions separate from the MCP wiring, so it's tested on its own and could be reused by something other than Claude.</p>
+
+  <h2>Engineering notes</h2>
+
+  <ul class="tight">
+    <li>About 28,500 lines of TypeScript and 117 test files. Tests come first, and each one is watched failing before the code that satisfies it exists.</li>
+    <li>Some test suites run against the real weekly data, because they catch things synthetic fixtures can't, like a column that isn't actually in the file.</li>
+    <li>The publishing steps are protected by lock files, added after a slate was once announced twice.</li>
+    <li>The licensed stats behind the model never appear in anything published.</li>
+  </ul>
+
+  <p class="note">The code is private (it's built on licensed data). I'm happy to walk through it in an interview.</p>
+
+  <p class="back"><a href="index.html">&larr; Back to all projects</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:doubleventuri@gmail.com">doubleventuri@gmail.com</a> ·
+    <a href="https://github.com/doubleventuri">github.com/doubleventuri</a>
+  </div>
+</footer>
+
+</body>
+</html>
