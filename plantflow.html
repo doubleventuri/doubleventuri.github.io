@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PlantFlow · Christopher Schallberger</title>
   <meta name="description" content="PlantFlow: reads a plant's CAD drawing and compares forklift and tugger-train material delivery on the real aisles, using route optimization.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -20,12 +23,16 @@
   </div>
 </header>
 
-<main class="wrap">
+<section class="page-head">
+  <div class="wrap">
+    <h1>PlantFlow: material flow for manufacturing plants</h1>
+    <p class="meta">Personal project · September 2026 to now · Python, NetworkX, Shapely, OR-Tools, FastAPI, React and TypeScript</p>
 
-  <h1>PlantFlow: material flow for manufacturing plants</h1>
-  <p class="meta">Personal project · September 2026 to now · Python, NetworkX, Shapely, OR-Tools, FastAPI, React and TypeScript</p>
+    <p class="lead">Plants move parts from the docks to the production line with forklifts and tugger trains, and the routes are usually drawn by area and gut feel. PlantFlow reads the plant's CAD drawing and shows, on the real aisles, what each way of delivering material actually costs.</p>
+  </div>
+</section>
 
-  <p class="lead">Plants move parts from the docks to the production line with forklifts and tugger trains, and the routes are usually drawn by area and gut feel. PlantFlow reads the plant's CAD drawing and shows, on the real aisles, what each way of delivering material actually costs.</p>
+<main class="wrap case">
 
   <figure class="diagram">
     <img src="img/plantflow-today.png" alt="PlantFlow viewer showing forklift routes drawn on the aisles of an example plant, with drivers needed, driver hours, distance and trips per shift">
