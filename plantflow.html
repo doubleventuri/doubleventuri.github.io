@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlantFlow · Christopher Schallberger</title>
+  <meta name="description" content="PlantFlow: reads a plant's CAD drawing and compares forklift and tugger-train material delivery on the real aisles, using route optimization.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="site-name" href="index.html">Christopher Schallberger</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/doubleventuri">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>PlantFlow: material flow for manufacturing plants</h1>
+  <p class="meta">Personal project · September 2026 to now · Python, NetworkX, Shapely, OR-Tools, FastAPI, React and TypeScript</p>
+
+  <p class="lead">Plants move parts from the docks to the production line with forklifts and tugger trains, and the routes are usually drawn by area and gut feel. PlantFlow reads the plant's CAD drawing and shows, on the real aisles, what each way of delivering material actually costs.</p>
+
+  <figure class="diagram">
+    <img src="img/plantflow-today.png" alt="PlantFlow viewer showing forklift routes drawn on the aisles of an example plant, with drivers needed, driver hours, distance and trips per shift">
+    <figcaption>The viewer on a generated example plant (28 stations, a one-way loop, and a narrow aisle forklifts can't use). This is today's all-forklift baseline; the other tab shows the proposed tugger-train loops.</figcaption>
+  </figure>
+
+  <h2>The problem</h2>
+
+  <p>When delivery routes are guessed, the costs stay hidden until they hurt. A station runs out of parts and the line stops. Parts pile up beside the line because nobody worked out how often to deliver. The number of drivers gets set by habit. Simulation software can model a plant, but it takes a trained specialist and weeks per model, so most plants never do the analysis.</p>
+
+  <h2>The idea</h2>
+
+  <p>A focused tool an industrial engineer can use in an afternoon: import the layout, describe the material flow at whatever level of detail they have, and get a route design they can defend. It recommends instead of just simulating. The goal it optimizes is the one a plant manager signs off on:</p>
+
+  <p class="note"><strong>Use the fewest drivers possible, without letting any station run dry.</strong></p>
+
+  <p>Distance, the thing a "spaghetti diagram" literally draws, is a means to that, not the goal. Longer term, the same engine could keep a plant's part-by-part delivery plan current and compare material flow across several plants.</p>
+
+  <h2>How it works</h2>
+
+  <ol class="tight">
+    <li><strong>Read the drawing.</strong> It imports a DXF file (the standard CAD exchange format), works out the scale and units, and reads the layers to find aisles, docks and stations.</li>
+    <li><strong>Build the aisle network.</strong> The aisles become a directed graph. One-way aisles make distances different in each direction, which simple tools get wrong. Aisles that a forklift can't fit in are marked, and the network is checked for problems that would block a route.</li>
+    <li><strong>Work out distances.</strong> Shortest paths between every dock and station, in meters and in travel time.</li>
+    <li><strong>Price both options.</strong> Forklift direct trips are straight arithmetic: round trips per station, added up. Tugger-train loops ("milk runs") are a capacitated vehicle routing problem, solved with Google OR-Tools. Cart capacity and loop time are both hard limits, because a loop that can't finish within its cycle time is useless however short it is. When the solver can't prove its answer is the best one, the result says so.</li>
+    <li><strong>Report what matters.</strong> Drivers needed, driver hours, distance and trips per shift, plus line-stop risk: for each station, how long its buffer lasts compared with how long its route takes to come back around.</li>
+    <li><strong>Show it.</strong> A React viewer draws both plans on the plant. You can change the assumptions, or drag a route through a different junction and watch it re-solve on the real aisles.</li>
+  </ol>
+
+  <h2>Decisions I'd make again</h2>
+
+  <p><strong>Never report "no risk" from data that can't answer the question.</strong> If consumption rates are missing, the line-stop report says it couldn't assess those stations instead of returning an empty, reassuring list. A blank "at risk" list on incomplete data is the worst mistake this kind of tool can make.</p>
+
+  <p><strong>The engine stands on its own.</strong> The core is a Python library with no web or database code in it. The API and viewer sit on top, so the engine can be tested by itself and reused later.</p>
+
+  <p><strong>Known problems are written down.</strong> Every known limitation has a reproducing test and a planned fix in a file of its own, so a known bug can't quietly become an unknown one.</p>
+
+  <p><strong>Lots of tests.</strong> About 15,000 lines of Python with roughly 1,050 automated tests.</p>
+
+  <h2>What's next</h2>
+
+  <p>The parts not built yet: a discrete-event simulation to check that a chosen design still holds up when vehicles queue and block each other, choosing where a parts supermarket should go on a new layout, and testing it on more real-world drawings.</p>
+
+  <p class="note">PlantFlow is a personal project and the code is private for now. I'm happy to walk through it in an interview.</p>
+
+  <p class="back"><a href="index.html">&larr; Back to all projects</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:doubleventuri@gmail.com">doubleventuri@gmail.com</a> ·
+    <a href="https://github.com/doubleventuri">github.com/doubleventuri</a>
+  </div>
+</footer>
+
+</body>
+</html>

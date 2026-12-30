@@ -136,7 +136,8 @@ code {
   background: #f1f1ee;
   padding: .05rem .3rem;
 }
-ul.tight li { margin-bottom: .35rem; }
+ul.tight li, ol.tight li { margin-bottom: .35rem; }
+.diagram img { display: block; width: 100%; height: auto; }
 .back { font-size: .9rem; }
 
 /* footer */

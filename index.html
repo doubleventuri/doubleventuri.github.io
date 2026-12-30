@@ -26,11 +26,18 @@
 
   <p class="lead">I write and support software that monitors manufacturing equipment, and I spend a lot of my day figuring out why things broke. I'm finishing a B.S. in Data Science, and I like projects where the data is messy and the answer has to be useful to someone.</p>
 
-  <p>On the side, I build web apps with two partners at <strong>Long Haul Software</strong>. Below are a few things I've built there and the projects from my data science degree. More about me is on the <a href="about.html">About</a> page.</p>
+  <p>On the side, I build web apps with two partners at <strong>Long Haul Software</strong>. Below are things I've built there and on my own, and the projects from my data science degree. More about me is on the <a href="about.html">About</a> page.</p>
 
   <h2>Things I've built</h2>
 
   <ul class="projects text-only">
+    <li>
+      <div>
+        <h3><a href="plantflow.html">PlantFlow</a></h3>
+        <p>Reads a manufacturing plant's CAD drawing, turns the aisles into a routable network, and compares forklift trips with tugger-train loops using route optimization. The goal: the fewest drivers without any station running out of parts.</p>
+        <p class="status">Python, NetworkX, OR-Tools, FastAPI, React · personal project</p>
+      </div>
+    </li>
     <li>
       <div>
         <h3><a href="family-hub.html">Family Hub</a></h3>
@@ -58,6 +65,14 @@
 
   <ul class="projects">
     <li>
+      <div class="no-img">Fall 2025</div>
+      <div>
+        <h3><a href="log-mining.html">Finding structure in messy system logs</a></h3>
+        <p>Text mining on public Hadoop logs: parsing severity with regular expressions, a TF-IDF severity classifier, clustering messages into event families, and similar-message search. Includes why 96% accuracy wasn't good enough.</p>
+        <p class="status">Python, scikit-learn, TF-IDF, k-means · DSC 360 final project</p>
+      </div>
+    </li>
+    <li>
       <img src="img/p1-peak-vs-temperature.png" alt="Scatter plot of daily peak electricity demand against temperature">
       <div>
         <h3>Forecasting tomorrow's electricity demand in the Phoenix area</h3>
@@ -81,6 +96,14 @@
         <p class="status">Clustering · team project · planned</p>
       </div>
     </li>
+  </ul>
+
+  <h2>Smaller projects</h2>
+
+  <ul class="tight">
+    <li><strong>DFS golf model.</strong> Scraped PGA Tour results into SQLite, weighted stats by course fit, and projected scores with gradient boosting. The start of the <a href="dfs-football.html">football project</a>.</li>
+    <li><strong>Options dashboard.</strong> A Streamlit app that pulls price history, computes technical indicators and compares several classifiers with a backtest. I'm reworking how it splits training and test data, so no results are posted yet.</li>
+    <li><strong>Chicago food inspections.</strong> Cleaning a messy city data set and charting inspection results over time (DSC 350).</li>
   </ul>
 
 </main>

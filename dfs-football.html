@@ -84,6 +84,10 @@
 
   <p>The research tools are exposed to Claude through a Model Context Protocol (MCP) server: loading a week, querying players and metrics, checking the slate, and building lineups. That lets Claude work through a slate as an agent, calling the same functions I'd call by hand. Each tool's logic lives in plain functions separate from the MCP wiring, so it's tested on its own and could be reused by something other than Claude.</p>
 
+  <h2>Where it started: golf</h2>
+  <p>Before football I did the same thing for PGA Tour slates on my own, in Python. It scraped tournament results and stats into SQLite, weighted each player's stats by how well they fit that week's course, and used a gradient-boosted model to project scores, plus a small dashboard to follow lineups live during a tournament. For a class project (DSC 440) I took the same player tables and had an LLM write a short analysis of each player from the numbers.</p>
+  <p>It worked, but it was a pile of notebooks with several copies of each one. The football project is what I built after learning from that: one codebase, tests first, and clear data rules.</p>
+
   <h2>Engineering notes</h2>
 
   <ul class="tight">

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mining system logs · Christopher Schallberger</title>
+  <meta name="description" content="Text mining Hadoop system logs: parsing severity, TF-IDF, a severity classifier, clustering and similar-message search.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="site-name" href="index.html">Christopher Schallberger</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/doubleventuri">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Finding structure in messy system logs</h1>
+  <p class="meta">DSC 360 Data Mining, final project · Fall 2025 · Python, pandas, regex, scikit-learn</p>
+
+  <p class="lead">Software logs are mostly free text, and when something breaks someone has to read them. I wanted to see how much structure plain text-mining methods could pull out of a public set of Hadoop and YARN job logs: can they sort messages by severity, group them into families, and find messages like a known one?</p>
+
+  <p>This is close to what I deal with at work: troubleshooting from logs that were written for whoever wrote the code, not for whoever has to read them later.</p>
+
+  <h2>What I did</h2>
+
+  <ol class="tight">
+    <li><strong>Parse.</strong> Regular expressions pull the timestamp, severity (INFO, WARN, ERROR, FATAL), component and message out of each line. When a line has a structured level field I use that, and fall back to the text otherwise.</li>
+    <li><strong>Clean and vectorize.</strong> Normalize the text and turn each message into TF-IDF features, which gave 731 messages by 366 terms.</li>
+    <li><strong>Classify.</strong> Logistic regression on the TF-IDF features, sorting messages into normal, warning and error. Train, validation and test splits, all with fixed seeds.</li>
+    <li><strong>Cluster.</strong> K-means, choosing the number of clusters by silhouette score.</li>
+    <li><strong>Search.</strong> Cosine similarity, so you can give it one message and get back the closest ones.</li>
+  </ol>
+
+  <h2>What I found</h2>
+
+  <p><strong>The classifier is 96% accurate on validation, and that number hides the important part.</strong> Normal and warning messages separate cleanly (F1 of 0.97 for both). Error is a different story: only 6 of about 730 messages were errors, and the model missed the one error in the validation set. A model that can't find errors isn't a log monitor yet, however good the overall accuracy looks. The fix is more error examples or a different approach to rare events, not more tuning.</p>
+
+  <p><strong>The clusters were real event families.</strong> The silhouette score went up to 0.54 at ten clusters. Looking at the top terms and sample messages, the clusters lined up with things an engineer would recognize: lease-renewal failures, host-name resolution, application start-up and container management. That is useful for cutting a big log down to a handful of patterns before anyone reads it line by line.</p>
+
+  <p><strong>Similar-message search worked.</strong> Given an "application master created" message, the closest matches were the other steps of that same application's start-up: metrics starting, the job launching, the security token. Not just messages that happened to share a word.</p>
+
+  <h2>What I'd do differently</h2>
+
+  <ul class="tight">
+    <li>Get a data set with many more failures, or treat errors as anomaly detection instead of a normal class.</li>
+    <li>Replace numbers, IDs and host names with placeholders before vectorizing. One cluster formed around host names, which says more about the cluster's machines than about what happened.</li>
+    <li>Split by time instead of at random, so the model is tested on logs from later than it was trained on.</li>
+  </ul>
+
+  <p class="note">The notebook is being cleaned up and will be posted on <a href="https://github.com/doubleventuri">GitHub</a>.</p>
+
+  <p class="back"><a href="index.html">&larr; Back to all projects</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:doubleventuri@gmail.com">doubleventuri@gmail.com</a> ·
+    <a href="https://github.com/doubleventuri">github.com/doubleventuri</a>
+  </div>
+</footer>
+
+</body>
+</html>
